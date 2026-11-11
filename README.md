@@ -1,3 +1,13 @@
+> **CultureReset public copy of [screentinker/screentinker](https://github.com/screentinker/screentinker), not a GitHub fork.** ScreenTinker, open-source self-hosted digital signage software.
+>
+> - **Why it is here:** Saved as a reference for showing CyberCheck content on screens.
+> - **Does anything run from it:** No.
+> - **License and updates:** as upstream. For updates and issues, use [upstream](https://github.com/screentinker/screentinker).
+>
+> The upstream README follows unchanged.
+
+---
+
 # ScreenTinker — Open-Source, Self-Hosted Digital Signage Software
 
 <p align="center">
