@@ -1171,3 +1171,68 @@ GitHub Sponsors integration is also planned. Direct contact: [dan@bytetinker.net
 ## License
 
 [MIT](LICENSE)
+
+## Code reference
+
+Checked against the code on the default branch on 2026-11-28. These are the things the code uses that the sections above do not mention.
+
+### Scripts in `package.json`
+
+`npm run test:shaders`
+
+### Scripts in `server/package.json`
+
+`npm run build:certified-hardware`
+
+### Scripts in `vega/package.json`
+
+`npm run install:debug`
+
+### HTTP routes
+
+Routes defined in code that the sections above do not mention:
+
+| Method | Path | Defined in |
+|---|---|---|
+| GET | `/.well-known/api-catalog` | `server/server.js:340` |
+| GET | `/.well-known/oauth-protected-resource` | `server/server.js:374` |
+| GET | `/.well-known/agent-skills/:name/SKILL.md` | `server/server.js:424` |
+| GET | `/auth.md` | `server/server.js:433` |
+| GET | `/.well-known/auth.md` | `server/server.js:434` |
+| GET | `/certified-hardware/submit` | `server/server.js:579` |
+| GET | `/api/brightsign/package` | `server/server.js:770` |
+| GET | `/api/brightsign/package/download` | `server/server.js:802` |
+| GET | `/api/brightsign/snapshot-request` | `server/server.js:842` |
+| POST | `/api/brightsign/snapshot` | `server/server.js:853` |
+| POST | `/api/devices/:id/live/publish` | `server/server.js:878` |
+| POST | `/api/trigger` | `server/server.js:1005` |
+| GET | `/api/branding` | `server/server.js:1340` |
+| GET | `/api/devices/:id/screenshot` | `server/server.js:1355` |
+| GET | `/api/content/:id/file` | `server/server.js:1430` |
+| GET | `/api/content/:id/bundle-preview/:token` | `server/server.js:1497` |
+| GET | `/api/content/:id/bundle` | `server/server.js:1526` |
+| GET | `/api/content/:id/thumbnail` | `server/server.js:1597` |
+| POST | `/api/widgets/:id/telemetry` | `server/server.js:1743` |
+| GET | `/api/widgets/preview-session/:id` | `server/server.js:1745` |
+| POST | `/api/plugin-submissions` | `server/server.js:1791` |
+| POST | `/api/admin/plugins/submissions` | `server/server.js:1792` |
+| GET | `/api/kiosk/:id/render` | `server/server.js:1793` |
+| GET | `/api/version` | `server/server.js:1938` |
+| GET | `/api/release-notes` | `server/server.js:1970` |
+| POST | `/api/device/exit` | `server/server.js:2153` |
+| GET | `/api/provision/device-owner-qr` | `server/server.js:2555` |
+| POST | `/api/devices/web-player` | `server/server.js:2614` |
+| GET | `/download/autorun.zip` | `server/server.js:2839` |
+| GET | `/webos/ScreenTinker.ipk` | `server/server.js:2926` |
+| DELETE | `/prune` | `server/routes/activity.js:22` |
+| POST | `/telemetry/report` | `server/routes/telemetry-collector.js:29` |
+| GET | `/public/stats` | `server/routes/telemetry-collector.js:54` |
+| POST | `/enterprise` | `server/routes/contact.js:22` |
+| GET | `/domain/:domain` | `server/routes/white-label.js:21` |
+| GET | `/:token/approve` | `server/routes/hardware-submissions.js:124` |
+| GET | `/:token/reject` | `server/routes/hardware-submissions.js:125` |
+| GET | `/list` | `server/routes/player-debug.js:96` |
+
+### Other code folders
+
+Folders not covered above: `research/` (18 files), `webos/` (10 files)
