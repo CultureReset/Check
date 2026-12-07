@@ -1,12 +1,49 @@
-> **CultureReset public copy of [screentinker/screentinker](https://github.com/screentinker/screentinker), not a GitHub fork.** ScreenTinker, open-source self-hosted digital signage software.
->
-> - **Why it is here:** Saved as a reference for showing CyberCheck content on screens.
-> - **Does anything run from it:** No.
-> - **License and updates:** as upstream. For updates and issues, use [upstream](https://github.com/screentinker/screentinker).
->
-> The upstream README follows unchanged.
+# Check
+
+## What it is
+A CultureReset copy of ScreenTinker v2.4.3 (upstream commit 880a3f9, imported 2026-10-06), the open-source self-hosted digital signage CMS. It is a copy of [screentinker/screentinker](https://github.com/screentinker/screentinker), not a GitHub fork. The repo name "Check" is a working name; the commit that created it calls it the base for a white-label signage franchise.
+
+## What it does
+Manages screens (TVs, video walls, kiosks) from one dashboard: content upload, playlists, layouts and zones, scheduling, remote control, multi-tenant organizations and roles, white-label branding, plugins, data sources, SSO, billing, and a node mesh. Players exist for Android and Fire TV, Tizen, webOS, Vega OS, BrightSign, Raspberry Pi and any browser. The full upstream feature list is below.
+
+## Status
+Reference copy only. Nothing in the A NEXT GENT (NODE) stack runs from it, and it was imported once with no CultureReset code changes. Per the earlier README note it was saved as a reference for showing CyberCheck content on screens. Not deployed from this repo.
+
+## Where it fits
+Sits outside the NODE box services (no Paperclip, n8n, LiteLLM, GBrain or SMS door ties). The only local link is the idea of putting CyberCheck content on signage. `DATA_SOURCES_MASTERPLAN.md` is an upstream design RFC for a data-sources engine, not CultureReset work.
+
+## How it works
+A Node.js (Express) server in `server/` with a SQLite store (auto-migrated at boot), WebSocket device channel (`server/ws`), REST routes (`server/routes`, about 50 route files), and services and libs for billing, plugins, data sources, mesh, AI and email. The web dashboard is in `frontend/`. Each player app polls and listens to the server for playlists, commands and updates.
+
+## What's inside
+- `server/` API, WebSocket, DB, services, libs, `test/` (about 520 test files)
+- `frontend/` web dashboard and web player
+- `android/`, `tizen/`, `webos/`, `vega/`, `brightsign/`, `native/` player apps and packaging
+- `shared/` transition shaders and shared code; `plugins/`, `catalog/` plugin and template catalog
+- `marketing/`, `Examples/`, `docs/`, `research/` site, samples and notes
+- `docker/`, `Dockerfile`, `Dockerfile.embedded`, compose examples, `.github/workflows` (ci, release, shaders)
+- Docs: `ARCHITECTURE.md`, `CHANGELOG.md`, `SECURITY.md`, `RELEASING.md`, `DATA_SOURCES_MASTERPLAN.md`
+
+## Run / deploy
+```bash
+cd server && npm install
+SELF_HOSTED=true npm start
+```
+Env var names (see `.env.example` and the table below): `PORT`, `HTTPS_PORT`, `SELF_HOSTED`, `JWT_SECRET`, `APP_URL`, `DISABLE_REGISTRATION`, `DISABLE_HOMEPAGE`, `HIDE_BILLING`, `SSL_CERT`, `SSL_KEY`, `MAX_FILE_SIZE`, `PLUGINS_ENABLED`, plus Stripe, Graph or SMTP email, and SSO variables documented below. Docker files and a systemd example are in the upstream guide below.
+
+## Last month
+2026-11-11 and 2026-11-28: README-only commits (the second, merged as PR #1, added a code reference). Remote branches: `main`, `docs/readme-code-check-20261128`, `sync/docs/readme-code-check-20261128`.
+
+## Gaps and risks
+- Upstream code under upstream terms (MIT); keep the license file and credit. Upstream updates are not tracked here, so security fixes need a manual re-sync.
+- No CultureReset configuration, branding or deployment exists yet, so "white-label franchise" is intent only.
+- The upstream README below names upstream contact details and demo links that are not CultureReset's.
+- Only `.env.example` files are committed; no real secrets found by path.
+- Large repo (about 1,900 files, 46 MB) with many player platforms that nobody here builds or tests.
 
 ---
+
+## Upstream README (ScreenTinker, unchanged)
 
 # ScreenTinker — Open-Source, Self-Hosted Digital Signage Software
 
@@ -739,7 +776,7 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=you@gmail.com
-SMTP_PASSWORD=your-app-password
+SMTP_PASSWORD=  # set your SMTP password
 SMTP_FROM=ScreenTinker <you@gmail.com>
 ```
 
@@ -974,9 +1011,9 @@ The Android player app is in the `android/` directory. To build it:
 cd android
 
 # Set your keystore credentials (or generate a new keystore)
-export KEYSTORE_PASSWORD=your_password
+export KEYSTORE_PASSWORD=  # set your keystore password
 export KEY_ALIAS=your_alias
-export KEY_PASSWORD=your_password
+export KEY_PASSWORD=  # set your key password
 
 # Build the APK
 ./gradlew assembleDebug
