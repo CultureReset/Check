@@ -1,5 +1,7 @@
 # Check
 
+In plain words: an unmodified copy of ScreenTinker, an open-source program for running TV screens and signs from one web dashboard. It is kept as a reference; nothing in the A NEXT GENT system runs from it. The repo is public.
+
 ## What it is
 A CultureReset copy of ScreenTinker v2.4.3 (upstream commit 880a3f9, imported 2026-10-06), the open-source self-hosted digital signage CMS. It is a copy of [screentinker/screentinker](https://github.com/screentinker/screentinker), not a GitHub fork. The repo name "Check" is a working name; the commit that created it calls it the base for a white-label signage franchise.
 
@@ -30,6 +32,14 @@ cd server && npm install
 SELF_HOSTED=true npm start
 ```
 Env var names (see `.env.example` and the table below): `PORT`, `HTTPS_PORT`, `SELF_HOSTED`, `JWT_SECRET`, `APP_URL`, `DISABLE_REGISTRATION`, `DISABLE_HOMEPAGE`, `HIDE_BILLING`, `SSL_CERT`, `SSL_KEY`, `MAX_FILE_SIZE`, `PLUGINS_ENABLED`, plus Stripe, Graph or SMTP email, and SSO variables documented below. Docker files and a systemd example are in the upstream guide below.
+
+## Review on 2026-12-10
+
+Read from the code on `main` (head 98c39cc (2026-12-07)) and the GitHub history of every branch.
+
+- **Last 24 hours (since 2026-12-09 12:40 UTC):** no commits on any branch and `main` did not move. One new branch appeared with a date inside the window: `backup/unpushed-20261210-docs-readme-code-check-20261128 (2026-11-29 commit 2863920)`. Its commit is older than the window and adds no new work; the GitHub API does not show who pushed it. No pull requests were opened or changed in the window.
+- **Checks:** Spot checks against the code: `server/package.json` version is 2.4.3, `server/routes/` has 61 entries, `server/test/` has 524 tracked files, and the scripts are `start`, `dev`, `test`, `smoke` and two build helpers. The only credential-looking strings are the AWS documentation example key `AKIAIOSFODNN7EXAMPLE` in server tests (a published fake). Activity outside the window: another GitHub account starred and forked this public repo on 2026-12-08.
+- **Not run:** nothing was installed or started for this review; commands in this README come from files in the repo and are unverified unless stated.
 
 ## Last month
 2026-11-11 and 2026-11-28: README-only commits (the second, merged as PR #1, added a code reference). Remote branches: `main`, `docs/readme-code-check-20261128`, `sync/docs/readme-code-check-20261128`.
